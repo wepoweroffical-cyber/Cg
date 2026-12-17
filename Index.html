@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CG Connect</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1457D9"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#EEF3F4;--card:#fff;--ink:#14212B;--mute:#5E6E78;--line:#DCE5E8;--pri:#1457D9;--pri2:#1BA8F0;--amb:#F2A900;--ok:#1B8A5A;--bad:#C23B3B;--onpri:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px}
+#app{position:relative;max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.splash{flex:1;background:#F5F9FC;color:#0F1F3D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}.lg{display:block;width:78%;max-width:300px;height:auto}
+.pad{padding:20px;display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+h1{font-size:26px;font-weight:800;letter-spacing:-.5px}h2{font-size:18px;font-weight:800}
+.mute{color:var(--mute);font-size:13px}
+input{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:17px}
+.btn{background:var(--pri);color:var(--onpri);padding:14px;border-radius:10px;font-weight:800;width:100%;text-align:center}
+.btn.alt{background:var(--card);color:var(--pri);border:1.5px solid var(--pri)}
+.btn[disabled]{opacity:.45}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--pri);color:var(--onpri)}
+.top .t{flex:1;font-weight:800;font-size:17px}
+.ib{position:relative;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:18px}
+.dot{position:absolute;top:-4px;right:-4px;background:var(--amb);color:#14212B;border-radius:9px;font-size:11px;font-weight:800;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+main{flex:1;overflow-y:auto;padding:14px 14px 20px}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute)}
+nav button span{font-size:20px}nav button.on{color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.banner{background:linear-gradient(135deg,#1457D9,#1BA8F0);color:#fff;border-radius:14px;padding:18px;margin-bottom:14px}
+.banner h2{font-size:20px;margin-bottom:4px}.banner p{font-size:13px;opacity:.9}
+.chip{display:inline-block;background:var(--amb);color:#14212B;font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.cat{flex:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-weight:600;font-size:13px}
+.cat.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{display:flex;flex-direction:column;gap:6px;text-align:left}
+.img{height:84px;border-radius:9px;display:grid;place-items:center;font-size:36px;background:var(--bg)}
+.pn{font-weight:600;font-size:14px;line-height:1.25}.sku{font-size:11px;color:var(--mute)}
+.price{font-weight:800;font-size:17px}.mrp{font-size:12px;color:var(--mute);text-decoration:line-through;margin-left:5px;font-weight:400}
+.add{background:var(--pri);color:var(--onpri);border-radius:8px;padding:8px;font-weight:800;font-size:13px}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-radius:8px}
+.stepper button{width:38px;height:36px;font-size:20px;font-weight:800;color:var(--pri)}
+.sheet{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:5;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.foot{padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+.ln{display:flex;justify-content:space-between;padding:4px 0}
+.ln.tot{font-weight:800;font-size:17px;border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+.gift{background:#FFF6DD;color:#5B4300;border:1px dashed var(--amb);border-radius:10px;padding:10px;font-size:13px;margin:8px 0}
+.st{font-size:11px;font-weight:800;border-radius:6px;padding:3px 8px}
+.st.d{background:#DDF3E8;color:#14633F}.st.p{background:#E1ECFB;color:#1F4E9C}.st.n{background:#FDF0D0;color:#7A5500}
+.pay{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:12px;margin-bottom:8px}
+.pay.on{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
+.tl{border-left:2px solid var(--line);margin:8px 0 0 6px;padding-left:14px;font-size:13px}.tl div{margin-bottom:8px;position:relative}
+.tl div:before{content:"";position:absolute;left:-20px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--ok)}
+.tl div.x:before{background:var(--line)}
+.dr{color:var(--bad);font-weight:800}.cr{color:var(--ok);font-weight:800}
+.toast{position:absolute;left:14px;right:14px;bottom:80px;background:#14212B;color:#fff;border-radius:10px;padding:12px;font-size:13px;z-index:9}
+</style>
+</head>
+<body>
+<div id="app"></div>
